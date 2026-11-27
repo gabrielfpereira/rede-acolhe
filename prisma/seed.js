@@ -1,0 +1,27 @@
+import { PrismaClient } from './generated/client-intern-accounts/index.js';
+const prisma = new PrismaClient();
+const activities = [
+ ['Sensorial','2-5 anos','Fácil','Caixa sensorial de texturas','Explore tecidos, grãos e formas diferentes em uma caixa segura.','Estimular o tato e a regulação sensorial','Separe tecidos macios, uma esponja e objetos grandes seguros. Convide a criança a explorar no próprio ritmo.'],
+ ['Motora','3-7 anos','Médio','Circuito motor com almofadas','Pular, equilibrar e rastejar em um caminho de almofadas coloridas.','Coordenação motora ampla','Organize almofadas no chão com espaço entre elas. Demonstre o percurso e adapte os movimentos à criança.'],
+ ['Visual','3-10 anos','Fácil','Cartões de rotina visual','Monte a rotina do dia com figuras ilustradas para reduzir a ansiedade.','Previsibilidade e autonomia','Escolha imagens para os momentos principais do dia e organize-as em sequência acessível.'],
+ ['Comunicação','3-8 anos','Médio','Histórias com pictogramas','Conte histórias usando pictogramas para apoiar a comunicação.','Vocabulário e expressão','Selecione pictogramas de personagens e ações. Conte a história pausadamente e deixe a criança escolher o próximo passo.'],
+ ['Cognitiva','4-9 anos','Médio','Jogo de pareamento lógico','Pareie cores, formas e quantidades em níveis crescentes.','Atenção, memória e lógica','Comece com poucas peças e aumente o desafio conforme o interesse.'],
+ ['Musical','3-10 anos','Fácil','Bateria caseira de potes','Crie ritmos com potes e baquetas, respeitando o volume e o tempo.','Ritmo, regulação e expressão','Use potes de tamanhos variados e combine sinais de começar, pausar e terminar.'],
+ ['Motora','4-10 anos','Médio','Trilhas de equilíbrio','Fitas no chão formam trilhas para caminhar com diferentes desafios.','Equilíbrio e propriocepção','Cole fitas largas no chão em linhas retas e curvas, mantendo a área livre de obstáculos.'],
+ ['Comunicação','5-12 anos','Médio','Diário de emoções ilustrado','Identifique e nomeie emoções com cartões e adesivos.','Inteligência emocional','Convide a criança a escolher uma imagem que represente como se sente, sem exigir resposta verbal.'],
+ ['Cognitiva','5-12 anos','Avançado','Quebra-cabeças por etapas','Quebra-cabeças com etapas guiadas para evitar sobrecarga.','Planejamento e foco','Separe as peças por cor e monte uma parte por vez, oferecendo pausas quando necessário.']
+].map(([category,age,level,title,description,objective,steps])=>({category,age,level,title,description,objective,steps,format:'standard',status:'approved'}));
+const professionals = [
+ ['DH','Dra. Helena Martins','Psicologia','São Paulo','Híbrido','4.9','ABA,Infantil'],['LA','Luís Andrade','Terapia Ocupacional','Belo Horizonte','Presencial','4.8','Integração Sensorial'],['BS','Bianca Souza','Fonoaudiologia','Rio de Janeiro','Online','4.7','CAA,Linguagem'],['DC','Dra. Camila Reis','Psicopedagogia','Curitiba','Online','4.9','TDAH,Dislexia'],['PL','Pedro Lacerda','Fisioterapia','Salvador','Presencial','4.6','Motora Ampla'],['DY','Dra. Yara Lopes','Neuropediatria','Porto Alegre','Híbrido','5.0','TEA,Epilepsia'],['MT','Marina Tavares','Psicologia','Fortaleza','Online','4.8','TCC,Adolescentes'],['RL','Rafael Lima','Terapia Ocupacional','São Paulo','Híbrido','4.7','AVDs,Sensorial']
+].map(([initials,name,specialty,city,modality,rating,tags])=>({initials,name,specialty,city,modality,rating,tags}));
+const resources = [
+ ['Artigo','Conceitos','6 min','O que é neurodivergência?','Conceitos, espectro e diversidade — explicado com linguagem simples.'],['Material','Direitos','12 min','Direitos da pessoa com TEA no Brasil','Lei Berenice Piana, BPC, transporte, escola e plano de saúde.'],['Dica','Rotina','4 min','Rotina visual: como montar a sua','Passo a passo com imagens prontas para imprimir.'],['Vídeo','Sensorial','8 min','Crise sensorial: como acolher','O que fazer no momento e como prevenir.'],['Artigo','Comunicação','9 min','Comunicação alternativa (CAA)','Recursos e aplicativos para apoiar a comunicação.'],['Material','Escola','15 min','Inclusão escolar: PEI na prática','Como elaborar e acompanhar o plano individualizado.'],['Dica','Família','5 min','Autocuidado para cuidadores','Pequenos hábitos que sustentam quem cuida.'],['Vídeo','Conceitos','11 min','TDAH na infância: sinais e apoio','O que observar e quando procurar avaliação.']
+].map(([type,topic,duration,title,description])=>({type,topic,duration,title,description}));
+const groups = [
+ ['Famílias','Mães e pais de primeira viagem','Para famílias com diagnóstico recente — acolhimento e primeiros passos.',1280],['Rotina','Rotina e regulação sensorial','Dicas práticas, agendas visuais e estratégias para o dia a dia.',940],['Escola','Inclusão escolar','Direitos, PEI, mediação e como conversar com a escola.',1532],['Profissionais','Profissionais & estagiários','Espaço para troca técnica supervisionada, com ética e respeito.',312]
+].map(([category,title,description,members])=>({category,title,description,members}));
+if (await prisma.activity.count() === 0) await prisma.activity.createMany({data:activities});
+if (await prisma.professional.count() === 0) await prisma.professional.createMany({data:professionals});
+if (await prisma.resource.count() === 0) await prisma.resource.createMany({data:resources});
+if (await prisma.communityGroup.count() === 0) await prisma.communityGroup.createMany({data:groups});
+await prisma.$disconnect();

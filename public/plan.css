@@ -1,0 +1,13 @@
+.pro-badge {
+  background: #f3e8c9;
+  color: #795b17;
+}
+
+.plan-upsell {
+  border-color: #d8c27f;
+  background: linear-gradient(145deg, #fffdf7, #fff);
+}
+
+[data-profile-bio]:empty {
+  display: none;
+}

@@ -1,0 +1,128 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client-intern-accounts"
+  engineType = "binary"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  city         String?
+  passwordHash String
+  role         String   @default("family")
+  active       Boolean  @default(true)
+  acceptedTerms Boolean @default(false)
+  credits      Int      @default(0)
+  specialty    String?
+  modality     String?
+  bio          String?
+  createdAt    DateTime @default(now())
+  professionalProfile Professional?
+  activities   Activity[] @relation("ActivityAuthor")
+  appointmentServices AppointmentService[]
+  reviewedActivities Activity[] @relation("ActivityReviewer")
+  creditTransactions CreditTransaction[]
+}
+
+model Activity {
+  id          String @id @default(cuid())
+  format      String @default("standard")
+  status      String @default("pending")
+  ownerId     String?
+  pdfUrl      String?
+  reviewedById String?
+  reviewedAt  DateTime?
+  reviewNote  String?
+  category    String
+  age         String
+  level       String
+  title       String
+  description String
+  objective   String
+  steps       String?
+  createdAt   DateTime @default(now())
+  owner       User? @relation("ActivityAuthor", fields: [ownerId], references: [id], onDelete: Cascade)
+  reviewedBy  User? @relation("ActivityReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+}
+
+model CreditTransaction {
+  id           String   @id @default(cuid())
+  userId       String
+  amount       Int
+  kind         String
+  submissionId String?  @unique
+  activityId   String?
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Professional {
+  id           String @id @default(cuid())
+  initials     String
+  name         String
+  specialty    String
+  city         String
+  modality     String
+  rating       String
+  tags         String
+  bio          String?
+  licenseType  String?
+  licenseNumber String?
+  plan         String @default("free")
+  profileViews Int    @default(0)
+  userId       String? @unique
+  user         User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model AppointmentService {
+  id             String   @id @default(cuid())
+  professionalId String
+  title          String
+  description    String
+  modality       String
+  duration       Int
+  price          String?
+  availability   String
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  professional   User @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+  requests       AppointmentRequest[]
+}
+
+model AppointmentRequest {
+  id          String   @id @default(cuid())
+  serviceId   String
+  requesterName  String
+  requesterEmail String
+  requesterPhone String
+  childAge    String?
+  preferredTime String?
+  message     String
+  status      String   @default("pending")
+  createdAt   DateTime @default(now())
+  service     AppointmentService @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+}
+
+model Resource {
+  id          String @id @default(cuid())
+  type        String
+  topic       String
+  duration    String
+  title       String
+  description String
+  url         String?
+}
+
+model CommunityGroup {
+  id          String @id @default(cuid())
+  category    String
+  title       String
+  description String
+  members     Int
+}

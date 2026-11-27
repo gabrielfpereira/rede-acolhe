@@ -1,0 +1,37 @@
+.quill-editor,
+.step-view-editor {
+  background: #fff;
+  border: 1px solid #dce4dd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#step-editor .ql-toolbar.ql-snow,
+#step-editor .ql-container.ql-snow,
+.step-view-editor .ql-container.ql-snow {
+  border: 0;
+}
+
+#step-editor .ql-toolbar.ql-snow {
+  border-bottom: 1px solid #dce4dd;
+}
+
+#step-editor .ql-container.ql-snow {
+  font: inherit;
+  font-size: .96rem;
+}
+
+#step-editor .ql-editor {
+  min-height: 360px;
+}
+
+.step-view-dialog .step-view-editor .ql-editor {
+  min-height: 100px;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.7;
+}
+
+.step-view-dialog .step-view-editor .ql-editor.ql-blank::before {
+  display: none;
+}
