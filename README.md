@@ -9,6 +9,31 @@ Aplicação Node.js + Express, Prisma ORM e SQLite.
 3. Rode `npm run db:push` e `npm run db:seed`.
 4. Rode `npm run dev` e acesse `http://localhost:3000`.
 
+## Publicação no Coolify
+
+O repositório inclui `Dockerfile` e `docker-compose.yml`. O Compose mantém o banco SQLite em `/data` e os PDFs enviados em `/app/public/uploads`, em volumes persistentes. Ao iniciar o container, o schema é aplicado com `prisma db push` antes do Express iniciar.
+
+1. Envie estes arquivos ao GitHub: `Dockerfile`, `docker-compose.yml` e `.dockerignore`.
+2. No Coolify, crie uma **Application** conectada ao repositório GitHub, escolha o build pack **Docker Compose** e a branch desejada. Use o arquivo `docker-compose.yml` (não crie um serviço Compose vazio; ele não acompanha pushes do GitHub).
+3. Nas variáveis de ambiente do recurso, defina `SESSION_SECRET` com um segredo aleatório de pelo menos 32 caracteres. Gere um com `openssl rand -hex 32`. Não o salve no GitHub.
+4. Aponte o DNS do domínio para o IP da VPS. Em **Domains**, associe o domínio ao serviço `rede-acolhe` na porta interna `3000`. Com o proxy do Coolify ativo, ele encaminha o tráfego HTTPS pela porta 443 para a aplicação e gerencia o certificado.
+5. Faça o primeiro deploy. Confirme nos logs que `prisma db push` terminou e que o Express iniciou na porta `3000`.
+6. Em **Advanced > Deployment > Auto deploy**, escolha **Deploy on push (webhooks)**. Depois disso, novos pushes na branch configurada iniciam um novo deploy; os volumes SQLite e uploads permanecem fora da imagem.
+
+Depois do primeiro deploy, crie a conta de administrador pelo terminal do container no Coolify (não pelo cadastro público):
+
+```bash
+export ADMIN_NAME='Nome do administrador'
+export ADMIN_EMAIL='admin@seudominio.com'
+read -s ADMIN_PASSWORD; export ADMIN_PASSWORD; echo
+npm run admin:create
+unset ADMIN_NAME ADMIN_EMAIL ADMIN_PASSWORD
+```
+
+Digite uma senha forte quando o comando `read` aguardar a entrada. A senha não aparece na tela nem precisa ser salva nas variáveis persistentes do recurso.
+
+Não remova os volumes `rede_acolhe_data` e `rede_acolhe_uploads` ao recriar o serviço. Eles guardam os dados reais da aplicação. Configure backups desses volumes na VPS.
+
 Cadastro público aceita somente os perfis família (`family`), profissional (`professional`) e estagiário (`intern`). O servidor também valida essa lista; o campo de perfil enviado pelo navegador não pode criar um administrador.
 
 ## Provisionar administrador

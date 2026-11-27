@@ -1,0 +1,20 @@
+services:
+  rede-acolhe:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_URL: file:/data/rede-acolhe.db
+      SESSION_SECRET: "${SESSION_SECRET:?Configure SESSION_SECRET nas variaveis do Coolify}"
+    expose:
+      - "3000"
+    volumes:
+      - rede_acolhe_data:/data
+      - rede_acolhe_uploads:/app/public/uploads
+
+volumes:
+  rede_acolhe_data:
+  rede_acolhe_uploads:
